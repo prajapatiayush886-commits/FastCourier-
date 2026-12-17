@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b5ed7">
+  <title>FastCourier | Parcel Delivery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-icon">FC</span> FastCourier</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#book">Book Parcel</a>
+      <a href="#track">Track</a>
+      <a href="#calculator">Rates</a>
+      <a href="#history">My Bookings</a>
+      <a href="#admin">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">SAFE • FAST • RELIABLE</span>
+        <h1>Your parcel,<br><span>our priority.</span></h1>
+        <p>Book, track and manage your deliveries with FastCourier.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#book">Book a Parcel</a>
+          <a class="btn light" href="#track">Track Shipment</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit">📦</div>
+        <div class="art-caption">DELIVERED WITH CARE</div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong>24/7</strong><span>Booking Access</span></div>
+      <div><strong>3 Steps</strong><span>Easy Process</span></div>
+      <div><strong>100%</strong><span>Parcel Tracking</span></div>
+    </section>
+
+    <section class="section" id="book">
+      <div class="section-heading">
+        <span class="eyebrow">GET STARTED</span>
+        <h2>Book your parcel</h2>
+        <p>Enter the details below to create a shipment.</p>
+      </div>
+      <form id="bookingForm" class="panel">
+        <h3>Customer details</h3>
+        <div class="form-grid">
+          <label>Full name<input id="customerName" required maxlength="60" placeholder="Enter your name"></label>
+          <label>Mobile number<input id="customerPhone" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number"></label>
+          <label>Email (optional)<input id="customerEmail" type="email" placeholder="name@example.com"></label>
+          <label>Pickup address<input id="pickupAddress" required maxlength="120" placeholder="Pickup address"></label>
+          <label>Pickup city<input id="fromCity" required maxlength="50" placeholder="From city"></label>
+          <label>Delivery city<input id="toCity" required maxlength="50" placeholder="To city"></label>
+        </div>
+
+        <h3 class="form-subhead">Parcel details</h3>
+        <div class="form-grid">
+          <label>Parcel description<input id="parcelDescription" required maxlength="100" placeholder="Books, clothes, electronics..."></label>
+          <label>Parcel type
+            <select id="parcelType" required>
+              <option value="Document">Document</option>
+              <option value="Clothes">Clothes</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Fragile">Fragile item</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>Weight (kg)<input id="weight" type="number" min="0.1" max="100" step="0.1" value="1" required></label>
+          <label>Approx. distance (km)<input id="distance" type="number" min="1" max="5000" value="100" required></label>
+          <label>Parcel size
+            <select id="parcelSize">
+              <option value="Small">Small</option>
+              <option value="Medium">Medium</option>
+              <option value="Large">Large</option>
+            </select>
+          </label>
+          <label>Delivery speed
+            <select id="deliverySpeed">
+              <option value="Standard">Standard</option>
+              <option value="Express">Express</option>
+            </select>
+          </label>
+          <label>Pickup date<input id="pickupDate" type="date" required></label>
+          <label>Payment method
+            <select id="paymentMethod">
+              <option value="Cash on Delivery">Cash on Delivery</option>
+              <option value="Pay at Pickup">Pay at Pickup</option>
+            </select>
+          </label>
+        </div>
+        <div class="price-preview">
+          <div><span>Estimated delivery charge</span><strong id="bookingPrice">₹80</strong></div>
+          <small>Final amount may vary after parcel verification.</small>
+        </div>
+        <button class="btn primary full" type="submit">Confirm Booking</button>
+        <p class="form-message" id="bookingMessage" role="status"></p>
+      </form>
+    </section>
+
+    <section class="section alt" id="track">
+      <div class="section-heading">
+        <span class="eyebrow">LIVE SHIPMENT LOOKUP</span>
+        <h2>Track your parcel</h2>
+        <p>Enter your FastCourier tracking ID.</p>
+      </div>
+      <form id="trackForm" class="track-form">
+        <input id="trackingInput" placeholder="Example: FC1001" aria-label="Tracking ID" required>
+        <button class="btn primary" type="submit">Track Parcel</button>
+      </form>
+      <div id="trackingResult" class="result-area" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="calculator">
+      <div class="section-heading">
+        <span class="eyebrow">QUICK ESTIMATE</span>
+        <h2>Delivery rate calculator</h2>
+        <p>Calculate an estimated parcel delivery charge.</p>
+      </div>
+      <div class="panel">
+        <div class="form-grid">
+          <label>Weight (kg)<input id="calcWeight" type="number" min="0.1" max="100" step="0.1" value="1"></label>
+          <label>Distance (km)<input id="calcDistance" type="number" min="1" max="5000" value="100"></label>
+          <label>Parcel size
+            <select id="calcSize">
+              <option value="Small">Small</option>
+              <option value="Medium">Medium</option>
+              <option value="Large">Large</option>
+            </select>
+          </label>
+          <label>Delivery speed
+            <select id="calcSpeed">
+              <option value="Standard">Standard</option>
+              <option value="Express">Express</option>
+            </select>
+          </label>
+        </div>
+        <div class="calculator-output">
+          <span>Estimated charge</span>
+          <strong id="calcPrice">₹80</strong>
+          <button class="btn primary" id="calculateBtn" type="button">Calculate</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="history">
+      <div class="section-heading">
+        <span class="eyebrow">YOUR ACTIVITY</span>
+        <h2>My bookings</h2>
+        <p>Find your shipments using your registered mobile number.</p>
+      </div>
+      <form id="historyForm" class="track-form">
+        <input id="historyPhone" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit mobile number" required>
+        <button class="btn primary" type="submit">View Bookings</button>
+      </form>
+      <div id="historyResult" class="result-area"></div>
+    </section>
+
+    <section class="section" id="admin">
+      <div class="section-heading">
+        <span class="eyebrow">MANAGEMENT</span>
+        <h2>Admin dashboard</h2>
+        <p>Demo admin access for managing shipment statuses.</p>
+      </div>
+      <div id="adminLogin" class="panel narrow">
+        <label>Username<input id="adminUser" autocomplete="username" placeholder="Admin username"></label>
+        <label>Password<input id="adminPass" type="password" autocomplete="current-password" placeholder="Admin password"></label>
+        <button class="btn primary full" id="adminLoginBtn" type="button">Admin Login</button>
+        <p class="form-message" id="adminMessage" role="status"></p>
+        <small class="muted">Demo login: admin / courier123</small>
+      </div>
+      <div id="adminPanel" class="panel hidden">
+        <div class="admin-top">
+          <div><h3>All shipments</h3><p id="adminCount" class="muted"></p></div>
+          <div class="admin-actions">
+            <button class="btn light" id="exportBtn" type="button">Export CSV</button>
+            <button class="btn danger" id="adminLogoutBtn" type="button">Logout</button>
+          </div>
+        </div>
+        <div id="adminShipments" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <section class="section contact-strip">
+      <div><span class="eyebrow">NEED HELP?</span><h2>We're here to help.</h2><p>For this demo website, contact support through your project administrator.</p></div>
+      <a class="btn light" href="#home">Back to top ↑</a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#home"><span class="brand-icon">FC</span> FastCourier</a>
+    <p>© <span id="year"></span> FastCourier. Demo courier booking website.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
